@@ -72,3 +72,11 @@ print(df.isnull().sum())
 encoder = LabelEncoder()
 
 df["Weather_Class"] = encoder.fit_transform(df["Weather_Class"])
+X = df[[
+    "Temperature",
+    "Humidity",
+    "Pressure",
+    "WindSpeed"
+]]
+
+y = df["Weather_Class"]

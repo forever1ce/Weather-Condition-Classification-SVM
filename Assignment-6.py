@@ -48,3 +48,8 @@ print("First Five Records")
 print("=" * 60)
 
 print(df.head())
+print("\nCreating Weather_Class...")
+
+df["Weather_Class"] = df["Temperature"].apply(
+    lambda x: "Warm" if x >= 25 else "Cool"
+)

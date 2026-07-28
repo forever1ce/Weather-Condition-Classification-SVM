@@ -19,10 +19,11 @@ from sklearn.metrics import (
 # ==========================================
 
 url = (
-    "https://api.open-meteo.com/v1/forecast"
+    "https://archive-api.open-meteo.com/v1/era5"
     "?latitude=28.6139"
     "&longitude=77.2090"
-    "&past_days=10"
+    "&start_date=2025-01-01"
+    "&end_date=2025-12-31"
     "&hourly=temperature_2m,"
     "relative_humidity_2m,"
     "surface_pressure,"
@@ -53,6 +54,8 @@ print("\nCreating Weather_Class...")
 df["Weather_Class"] = df["Temperature"].apply(
     lambda x: "Warm" if x >= 25 else "Cool"
 )
+print("\nWeather Class Distribution")
+print(df["Weather_Class"].value_counts())
 print("\nInput Features")
 
 features = [
@@ -104,3 +107,15 @@ X_train = scaler.fit_transform(X_train)
 X_test = scaler.transform(X_test)
 
 print("\nFeature scaling completed.")
+# ==========================================
+# Train SVM Model
+# ==========================================
+
+model = SVC(
+    kernel="rbf",
+    random_state=42
+)
+
+model.fit(X_train, y_train)
+
+print("\nSVM Model Trained Successfully.")

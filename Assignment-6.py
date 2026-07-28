@@ -43,3 +43,8 @@ df = pd.DataFrame({
     "Pressure": data["hourly"]["surface_pressure"],
     "WindSpeed": data["hourly"]["wind_speed_10m"]
 })
+print("=" * 60)
+print("First Five Records")
+print("=" * 60)
+
+print(df.head())

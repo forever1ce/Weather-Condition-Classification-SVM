@@ -119,3 +119,10 @@ model = SVC(
 model.fit(X_train, y_train)
 
 print("\nSVM Model Trained Successfully.")
+# ==========================================
+# Predict
+# ==========================================
+
+y_pred = model.predict(X_test)
+
+print("\nPrediction Completed.")

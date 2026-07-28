@@ -67,3 +67,5 @@ for feature in features:
 
 print("\nTarget Variable")
 print("Weather_Class")
+print("\nMissing Values")
+print(df.isnull().sum())

@@ -143,3 +143,26 @@ print(f"F1 Score : {f1:.4f}")
 
 print("\nClassification Report")
 print(classification_report(y_test, y_pred))
+# ==========================================
+# Confusion Matrix
+# ==========================================
+
+cm = confusion_matrix(y_test, y_pred)
+
+plt.figure(figsize=(6, 5))
+
+sns.heatmap(
+    cm,
+    annot=True,
+    fmt="d",
+    cmap="Blues",
+    xticklabels=encoder.classes_,
+    yticklabels=encoder.classes_
+)
+
+plt.title("Confusion Matrix")
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+
+plt.tight_layout()
+plt.show()

@@ -14,3 +14,21 @@ from sklearn.metrics import (
     confusion_matrix,
     classification_report
 )
+# ==========================================
+# Fetch Weather Data from Open-Meteo API
+# ==========================================
+
+url = (
+    "https://api.open-meteo.com/v1/forecast"
+    "?latitude=28.6139"
+    "&longitude=77.2090"
+    "&past_days=10"
+    "&hourly=temperature_2m,"
+    "relative_humidity_2m,"
+    "surface_pressure,"
+    "wind_speed_10m"
+)
+
+response = requests.get(url)
+
+data = response.json()

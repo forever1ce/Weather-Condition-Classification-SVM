@@ -69,3 +69,6 @@ print("\nTarget Variable")
 print("Weather_Class")
 print("\nMissing Values")
 print(df.isnull().sum())
+encoder = LabelEncoder()
+
+df["Weather_Class"] = encoder.fit_transform(df["Weather_Class"])

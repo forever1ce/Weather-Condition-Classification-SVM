@@ -32,3 +32,14 @@ url = (
 response = requests.get(url)
 
 data = response.json()
+# ==========================================
+# Create DataFrame
+# ==========================================
+
+df = pd.DataFrame({
+    "Time": data["hourly"]["time"],
+    "Temperature": data["hourly"]["temperature_2m"],
+    "Humidity": data["hourly"]["relative_humidity_2m"],
+    "Pressure": data["hourly"]["surface_pressure"],
+    "WindSpeed": data["hourly"]["wind_speed_10m"]
+})

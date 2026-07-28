@@ -53,3 +53,17 @@ print("\nCreating Weather_Class...")
 df["Weather_Class"] = df["Temperature"].apply(
     lambda x: "Warm" if x >= 25 else "Cool"
 )
+print("\nInput Features")
+
+features = [
+    "Temperature",
+    "Humidity",
+    "Pressure",
+    "WindSpeed"
+]
+
+for feature in features:
+    print("-", feature)
+
+print("\nTarget Variable")
+print("Weather_Class")
